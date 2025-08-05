@@ -1,10 +1,12 @@
 package com.example.auth_service;
 
 import com.example.auth_service.config.JwtConfig;
+import com.example.auth_service.model.Role;
 import com.example.auth_service.service.JwtService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Set;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -29,7 +31,7 @@ public class JwtServiceTest {
         UUID userId = UUID.randomUUID();
         String email = "test@example.com";
 
-        String token = jwtService.generateAccessToken(userId, email);
+        String token = jwtService.generateAccessToken(userId, email, Set.of(Role.ROLE_USER));
         assertNotNull(token);
         assertTrue(jwtService.validate(token));
         assertEquals(email, jwtService.extractSubject(token));

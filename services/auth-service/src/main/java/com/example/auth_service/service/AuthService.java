@@ -98,7 +98,7 @@ public class AuthService {
                 )
         );
 
-        var accessToken = jwtService.generateAccessToken(user.getId(), user.getEmail());
+        var accessToken = jwtService.generateAccessToken(user.getId(), user.getEmail(), user.getRoles());
         var refreshToken = createAndSaveRefreshToken(user);
 
         return new AuthResponse(accessToken, refreshToken);
@@ -117,7 +117,7 @@ public class AuthService {
             throw new InvalidCredentialsException("Invalid credentials");
         }
 
-        var accessToken = jwtService.generateAccessToken(user.getId(), user.getEmail());
+        var accessToken = jwtService.generateAccessToken(user.getId(), user.getEmail(), user.getRoles());
         var refreshToken = createAndSaveRefreshToken(user);
 
         return new AuthResponse(accessToken, refreshToken);
@@ -134,7 +134,7 @@ public class AuthService {
 
         var user = refresh.getUser();
 
-        var accessToken = jwtService.generateAccessToken(user.getId(), user.getEmail());
+        var accessToken = jwtService.generateAccessToken(user.getId(), user.getEmail(), user.getRoles());
         var newRefreshToken = createAndSaveRefreshToken(user);
 
         refreshTokenRepository.delete(refresh);

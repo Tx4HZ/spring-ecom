@@ -69,7 +69,7 @@ public class AuthServiceTest {
     void login_shouldReturnTokens_whenValid() {
         when(userRepository.findByEmail(email)).thenReturn(Optional.of(user));
         when(passwordEncoder.matches(password, "encoded")).thenReturn(true);
-        when(jwtService.generateAccessToken(userId, email)).thenReturn("access");
+        when(jwtService.generateAccessToken(userId, email, Set.of(Role.ROLE_USER))).thenReturn("access");
         when(jwtService.generateRefreshToken(userId)).thenReturn("refresh");
         when(config.getRefreshExpiration()).thenReturn(3600000L);
 
@@ -101,7 +101,7 @@ public class AuthServiceTest {
                 .build();
 
         when(emailTokenRepository.findByToken(token)).thenReturn(Optional.of(emailToken));
-        when(jwtService.generateAccessToken(any(), any())).thenReturn("access");
+        when(jwtService.generateAccessToken(any(), any(), any())).thenReturn("access");
         when(jwtService.generateRefreshToken(any())).thenReturn("refresh");
 
         var response = authService.confirmEmail(token);
@@ -138,7 +138,7 @@ public class AuthServiceTest {
                 .build();
 
         when(refreshTokenRepository.findByToken("refresh123")).thenReturn(Optional.of(old));
-        when(jwtService.generateAccessToken(any(), any())).thenReturn("access");
+        when(jwtService.generateAccessToken(any(), any(), any())).thenReturn("access");
         when(jwtService.generateRefreshToken(any())).thenReturn("refresh");
 
         var response = authService.refreshToken("refresh123");
